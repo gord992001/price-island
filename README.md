@@ -40,3 +40,14 @@ npm run dev
 - 舊 `workers.dev` 是另一份獨立部署，本專案發布不會自動更新它。
 
 舊網址來源的 localStorage 不會隨改網址自動搬移；可在舊網址匯出 JSON，再在新網址匯入。相同 Google 帳號的 Drive 資料仍屬相同應用程式。
+
+## 從 GitHub 部署至 Cloudflare Workers
+
+遷移分支使用獨立的 `price-island-preview` Worker。上面的 ChatGPT Sites 網址與發布流程是舊環境記錄。
+
+1. 使用 Node.js 22.13 以上，執行 `npm ci`。
+2. 執行 `npm run dev` 進行本機開發，或用 `npm run deploy:dry-run` 檢查建置與部署設定。
+3. 將 Cloudflare Workers Builds 連接至此 repo 的遷移分支。使用 `npm run build` 做建置，`npx wrangler deploy` 做部署。先在預覽 Worker 核對功能。
+4. 將預覽網域加入既有 Firebase 授權網域，並檢查 Google API 金鑰的 HTTP 參照網址限制。用同一 Google 帳號核對舊 Drive 清單、手動查價和訪客流程，再決定正式切換。
+
+本分支沿用 Firebase 專案與 Drive 應用程式資料格式。舊來源的訪客清單請先匯出 JSON，再至預覽站匯入。
