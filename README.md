@@ -43,7 +43,7 @@ npm run dev
 
 ## 從 GitHub 部署至 Cloudflare Workers
 
-遷移分支使用獨立的 `price-island-preview` Worker。上面的 ChatGPT Sites 網址與發布流程是舊環境記錄。
+遷移分支 `migration/cloudflare` 已與獨立的 `price-island-preview` Worker 連接。首次建置成功後，可從 [比價島預覽](https://price-island-preview.price-island-tw-1103.workers.dev/) 開啟。上面的 ChatGPT Sites 網址與發布流程是舊環境記錄。
 
 1. 使用 Node.js 22.13 以上，執行 `npm ci`。
 2. 執行 `npm run dev` 進行本機開發，或用 `npm run deploy:dry-run` 檢查建置與部署設定。
