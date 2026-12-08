@@ -1,0 +1,4 @@
+import {identity,json,body,failure} from '../../../lib/site-request';
+import {prices,validPriceBounds} from '../../../lib/prices';
+export const dynamic='force-dynamic';
+export async function POST(request:Request){try{await identity(request,true);const b=await body(request);if(!b||typeof b.name!=='string'||!b.name.trim()||b.name.length>100||typeof b.excluded!=='string'||b.excluded.length>150||typeof b.required!=='string'||b.required.length>150||!validPriceBounds(b.minPrice,b.maxPrice))return json({error:'查價條件格式不正確。'},400);return json(await prices(b.name,b.excluded,b.required,b.minPrice??null,b.maxPrice??null))}catch(e){return failure(e)}}

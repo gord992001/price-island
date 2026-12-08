@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import { parsePchome, parseMomo, matchesKeyword } from './lib/prices.ts';
+const p = parsePchome(JSON.stringify({Prods:[{Id:'ABC-123',Name:'耳機',Price:1234},{Id:'BAD',Name:'無效價格',Price:0}]}));
+assert.equal(p.length,1);assert.equal(p[0].url,'https://24h.pchome.com.tw/prod/ABC-123');
+assert.throws(()=>parsePchome('{}'));
+const page=p=>'<script type="application/ld+json">'+JSON.stringify({'@graph':[{'@type':'ItemList',numberOfItems:1,itemListElement:p}]})+'</script>';
+const product={'@type':'Product',name:'耳機',url:'https://www.momoshop.com.tw/goods/GoodsDetail.jsp?i_code=123',offers:{price:2222,priceCurrency:'TWD',availability:'https://schema.org/InStock'}};
+assert.equal(parseMomo(page([product]))[0].price,2222);
+assert.equal(parseMomo(page([{...product,url:'https://evil.example/'}])).length,0);
+assert.equal(parseMomo(page([{...product,offers:{...product.offers,availability:'https://schema.org/OutOfStock'}}])).length,0);
+assert.equal(parseMomo('<script type="application/ld+json">{"@type":"ItemList","numberOfItems":0}</script>').length,0);
+assert.throws(()=>parseMomo('<html>Access denied</html>'));
+assert(matchesKeyword('SONY WH-1000XM5 藍牙耳機','sony WH1000XM5'));assert(!matchesKeyword('其他不相關產品','QA-cloud-test-20261103'));assert(!matchesKeyword('SONY WH-1000XM5 銀色','WH-1000XM5 黑色'));console.log('Price parser and keyword checks passed');
