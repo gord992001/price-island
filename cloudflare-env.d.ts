@@ -4,5 +4,7 @@ declare namespace Cloudflare {
     BUCKET?: R2Bucket;
     GUEST_RATE_LIMITER?: RateLimit;
     USER_RATE_LIMITER?: RateLimit;
+    QUOTE_LIMITER?: DurableObjectNamespace;
   }
 }
+
