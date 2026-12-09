@@ -1,5 +1,6 @@
-// Ephemeral, per-Worker-instance protection; not a distributed quota.
+// Keep a per-instance concurrency guard alongside Cloudflare's shared quota.
 // Only short-lived hashed IP counters are retained, never product names.
+import {env} from 'cloudflare:workers';
 export function createGuestLimiter(now=()=>Date.now()) {
  const entries=new Map<string,{start:number,count:number,active:number}>();let active=0;
  return (key:string)=>{
@@ -17,5 +18,9 @@ export async function guestSlot(request:Request){
  const ip=request.headers.get('cf-connecting-ip')||'unknown';
  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ip));
  const key=Array.from(new Uint8Array(bytes)).map(x=>x.toString(16).padStart(2,'0')).join('');
+ if(env.GUEST_RATE_LIMITER){
+  const {success}=await env.GUEST_RATE_LIMITER.limit({key});
+  if(!success)throw Object.assign(Error('訪客查價過於頻繁，請稍候一分鐘再試。'),{status:429});
+ }
  return limiter(key);
 }
