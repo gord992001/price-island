@@ -1,5 +1,9 @@
 # 比價島 Price Island
 
+比價島把想買的商品和各平台報價集中在同一份清單。設定關鍵字、排除詞和價格範圍後，可以手動更新報價，並查看庫存狀態。
+
+[開啟比價島預覽站](https://price-island-preview.price-island-tw-1103.workers.dev/)
+
 個人商品追蹤與比價網站，正式網址：
 https://price-island-tw-1103.sahua992001.chatgpt.site/
 
